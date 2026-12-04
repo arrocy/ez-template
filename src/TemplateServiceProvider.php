@@ -20,6 +20,7 @@ class TemplateServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
 
         $this->injectSidebarMenu();
+        $this->registerDashboardCard();
     }
 
     protected function injectSidebarMenu(): void
@@ -30,5 +31,13 @@ class TemplateServiceProvider extends ServiceProvider
             $items[] = ['label' => 'Templates', 'icon' => 'fa-solid fa-file-lines', 'route' => 'template.index'];
             config(['menu.sidebar.workspace.items' => $items]);
         }
+    }
+
+    protected function registerDashboardCard(): void
+    {
+        $cards = config('dashboard.cards', []);
+        $cards[] = 'template::dashboard-card';
+
+        config(['dashboard.cards' => $cards]);
     }
 }
