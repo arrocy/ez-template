@@ -16,6 +16,9 @@ class TemplateController extends Controller
 {
     public function index(Request $request): View
     {
+        \Helper::checkEnJson([base_path('arrocy/ez-template/src'), base_path('arrocy/ez-template/resources')], 'ez-template');
+        \Helper::checkBrowserLang($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '');
+
         $request->validate([
             'search' => ['nullable', 'string', 'max:255'],
         ]);
